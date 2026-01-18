@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Morla | Studio &amp; Lounge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@300;400;500;600&amp;family=Cinzel:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D4AF37",
+                        "background-light": "#F8F5F2",
+                        "background-dark": "#0A0A0A",
+                        "studio-accent": "#C5A059",
+                        "lounge-accent": "#8B5E3C",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        heading: ["Cinzel", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        .split-hero {
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+        .hero-panel {
+            flex: 1;
+            transition: flex 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-panel:hover {
+            flex: 1.4;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.7s ease;
+        }
+        .hero-panel:hover .hero-bg {
+            transform: scale(1.05);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(to bottom, #F8E49D, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .reveal-section {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: #0A0A0A;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+            visibility: hidden;
+        }
+        .reveal-section.active {
+            transform: translateY(0);
+            visibility: visible;
+        }
+        .gateway-hidden {
+            transform: translateY(-100%);
+        }
+        .bounce-hover:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .booking-modal {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-gray-100 font-sans selection:bg-primary/30 overflow-hidden">
+<nav class="fixed top-0 w-full z-[60] flex justify-between items-center px-8 py-6 mix-blend-difference text-white">
+<div class="flex items-center gap-2">
+<span class="font-heading text-2xl tracking-widest font-bold cursor-pointer" onclick="closeAll()">MORLA</span>
+</div>
+<div class="hidden md:flex gap-8 text-sm tracking-[0.2em] uppercase font-medium opacity-0 pointer-events-none transition-opacity duration-300" id="topNavLinks">
+<a class="hover:text-primary transition-colors cursor-pointer" onclick="closeAll()">Gateway</a>
+<a class="hover:text-primary transition-colors cursor-pointer" onclick="scrollToId('services')">Services</a>
+<a class="hover:text-primary transition-colors cursor-pointer" onclick="scrollToId('contact')">Location</a>
+</div>
+<div>
+<button class="border border-white/30 px-6 py-2 rounded-full hover:bg-white hover:text-black transition-all text-xs uppercase tracking-widest">
+            Member Login
+        </button>
+</div>
+</nav>
+<section class="split-hero" id="gateway">
+<div class="hero-panel group">
+<div class="hero-bg brightness-50 contrast-125" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAk5aa_nm1qzU1ss0S5gRHMgtGdJtWgmqXj5mQCmWAU9aozljqYY0KiKODMCgYIXh2X9e-uz9m0AGTHrSjQyE3HPt82sb-aa7XdHve4cPbWu9yKUXq6ws50TrreU4mSAul4kS3-DZrs6ostTJbwaLTyYS8Idn9kstAD8sYSCzjtitZ78oIDvpsQPb2ksqb3IHh6KO-08sBSNlQz-nd3Ljhij3YwD2vvNcvSp8XzEjqKM8b1CoF-WA0oi57cH_OSdU31XY7G8LVoomsu');"></div>
+<div class="relative z-10 text-center px-6">
+<span class="text-primary tracking-[0.4em] uppercase text-[10px] font-bold mb-4 block">Premium Services</span>
+<h1 class="font-heading text-white text-5xl md:text-7xl mb-2">MORLA</h1>
+<h2 class="font-heading text-primary text-5xl md:text-7xl mb-6">Barber & spa</h2>
+<p class="text-gray-300 italic mb-10 max-w-sm mx-auto font-display text-lg">Precision Barbering &amp; Therapeutic Massage.</p>
+<button class="inline-flex items-center gap-3 bg-primary text-black px-10 py-4 rounded font-bold uppercase tracking-widest text-xs hover:bg-white transition-all" onclick="revealSection('studioSection')">
+                Enter Studio <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="absolute bottom-10 left-10 text-white/40 font-heading text-6xl">01</div>
+</div>
+<div class="hero-panel group">
+<div class="hero-bg brightness-75" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOzaS4u_WWWCB9bujtcXu1ERBHcyb-JN-znbEiIPieezo1AUo4uwMPehH_dC9lJdPLhK3ajGMmsYiyKp5Tcz_yILpxCqWVz9tJotcGMdLjG69bweXO_QHMZ8tfu2kUOBjjNMxk1gqoiw-Awh2NUF1qoYhO0DNpOe80iMq9pi0UCumnomjx_bQ0cfp4157RuPCaiDcbV9co4AqcroaoVhdx6SRFjQIKgdwPpV9NhPSWINxe4g2S8dVOYy_wFHXKBXqNDcLZRUZ_ZbJb');"></div>
+<div class="relative z-10 text-center px-6">
+<span class="text-primary tracking-[0.4em] uppercase text-[10px] font-bold mb-4 block">The Daily Ritual</span>
+<h1 class="font-heading text-white text-5xl md:text-7xl mb-2">MORLA</h1>
+<h2 class="font-heading text-primary text-5xl md:text-7xl mb-6">LOUNGE</h2>
+<p class="text-gray-200 italic mb-10 max-w-sm mx-auto font-display text-lg">Artisan Coffee &amp; Fine Pastries.</p>
+<button class="inline-flex items-center gap-3 bg-primary text-black px-10 py-4 rounded font-bold uppercase tracking-widest text-xs hover:bg-white transition-all" onclick="revealSection('loungeSection')">
+                Enter Lounge <span class="material-symbols-outlined text-sm">local_cafe</span>
+</button>
+</div>
+<div class="absolute bottom-10 right-10 text-white/40 font-heading text-6xl">02</div>
+</div>
+</section>
+<div class="reveal-section" id="studioSection">
+<button class="fixed top-8 right-8 z-[70] w-12 h-12 rounded-full border border-white/20 bg-black/40 text-white flex items-center justify-center hover:bg-primary hover:text-black transition-all" onclick="closeAll()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<section class="bg-[#050505] py-24 px-6" id="services">
+<div class="max-w-7xl mx-auto">
+<div class="relative rounded-2xl overflow-hidden mb-24 border border-white/5 h-[400px] group">
+<img alt="Barbershop Interior" class="w-full h-full object-cover opacity-50 grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVYq-do9GweSWROUZm6-qvHa1Bxrjfmt095KHd_LjkWm-n9x6ToTUVSOY98YwTeBN7829hf8PcWA5l7ugpXIQnfmhihCixIjGnbLcNfo7K1Hh5-DCw-euLs2IhKmI04BJAAZNMAsCmmllWiM5uxJKQG0TREuF2qh0SGGeRKapQFP97-i1rNFHHlzE2FNzQz5CLWT7eZBEurKtncMDASkgkb7NafkguqbOyyznFgVCOxC5YTXI4flIEp_B1p9W-3I4AruGhe1du52a-"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent"></div>
+<div class="absolute bottom-12 left-12 max-w-2xl">
+<span class="text-primary tracking-[0.3em] uppercase text-[10px] font-bold mb-4 block">The Ultimate Sanctuary</span>
+<h2 class="font-display italic text-6xl text-white mb-4">Elevated <span class="gold-gradient-text not-italic font-heading">Excellence</span></h2>
+<p class="text-gray-400 text-lg leading-relaxed">Experience a dual-concept studio where precision grooming meets therapeutic wellness.</p>
+</div>
+</div>
+<div class="grid lg:grid-cols-2 gap-20">
+<div class="space-y-12">
+<div class="flex items-center gap-4 border-b border-primary/20 pb-6">
+<span class="material-symbols-outlined text-primary text-4xl">content_cut</span>
+<h3 class="font-heading text-3xl tracking-wider text-white uppercase">The Barbershop</h3>
+</div>
+<div class="space-y-6">
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Classic Cut</h4>
+<span class="text-primary font-heading">$45</span>
+</div>
+<p class="text-gray-500 text-xs italic">Signature cut &amp; razor finish for a timeless silhouette.</p>
+</div>
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Beard Sculpt</h4>
+<span class="text-primary font-heading">$35</span>
+</div>
+<p class="text-gray-500 text-xs italic">Hot towel &amp; precision line-up with oil treatment.</p>
+</div>
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Royal Shave</h4>
+<span class="text-primary font-heading">$65</span>
+</div>
+<p class="text-gray-500 text-xs italic">The ultimate traditional ritual with straight razor excellence.</p>
+</div>
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">The Works</h4>
+<span class="text-primary font-heading">$95</span>
+</div>
+<p class="text-gray-500 text-xs italic">Complete transformation: Cut, beard, and facial treatment.</p>
+</div>
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Skin Fade</h4>
+<span class="text-primary font-heading">$50</span>
+</div>
+<p class="text-gray-500 text-xs italic">High-precision tapered cut with smooth transition.</p>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-studio-accent text-black py-4 rounded font-bold uppercase tracking-widest text-xs hover:brightness-110 transition-all shadow-lg" onclick="openBooking('Barber')">Book Barbershop</button>
+</div>
+<div class="space-y-12">
+<div class="flex items-center gap-4 border-b border-primary/20 pb-6">
+<span class="material-symbols-outlined text-primary text-4xl">spa</span>
+<h3 class="font-heading text-3xl tracking-wider text-white uppercase">Massage Studio</h3>
+</div>
+<div class="space-y-6">
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Deep Tissue</h4>
+<span class="text-primary font-heading">$120</span>
+</div>
+<p class="text-gray-500 text-xs italic">60 min intensive recovery for chronic muscle tension.</p>
+</div>
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Swedish Calm</h4>
+<span class="text-primary font-heading">$100</span>
+</div>
+<p class="text-gray-500 text-xs italic">60 min relaxation therapy for full body rejuvenation.</p>
+</div>
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Head &amp; Shoulder</h4>
+<span class="text-primary font-heading">$55</span>
+</div>
+<p class="text-gray-500 text-xs italic">30 min focused relief for targeted tension areas.</p>
+</div>
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Sports Recovery</h4>
+<span class="text-primary font-heading">$140</span>
+</div>
+<p class="text-gray-500 text-xs italic">90 min athletic rejuvenation for enhanced mobility.</p>
+</div>
+<div class="group border-b border-white/5 pb-6 hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-white uppercase tracking-widest text-sm font-bold">Hot Stone Therapy</h4>
+<span class="text-primary font-heading">$150</span>
+</div>
+<p class="text-gray-500 text-xs italic">Warmed volcanic stones to melt away deep-seated stress.</p>
+</div>
+</div>
+<button class="w-full border border-primary/40 text-primary py-4 rounded font-bold uppercase tracking-widest text-xs hover:bg-primary hover:text-black transition-all" onclick="openBooking('Massage')">Book Therapy</button>
+</div>
+</div>
+</div>
+</section>
+<div id="studioContactPlaceholder"></div>
+</div>
+<div class="reveal-section" id="loungeSection">
+<button class="fixed top-8 right-8 z-[70] w-12 h-12 rounded-full border border-white/20 bg-black/40 text-white flex items-center justify-center hover:bg-primary hover:text-black transition-all" onclick="closeAll()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<section class="bg-background-light py-24 px-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[100px] rounded-full"></div>
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<hr class="w-20 mx-auto border-gray-200 mb-8"/>
+<h2 class="font-display italic text-6xl text-lounge-accent mb-2">Morla Lounge</h2>
+<p class="font-heading text-xs tracking-[0.4em] uppercase text-gray-500">Cafe &amp; Patisserie</p>
+</div>
+<div class="grid lg:grid-cols-2 gap-12">
+<div class="bg-white p-12 rounded-3xl shadow-xl shadow-lounge-accent/5 border border-lounge-accent/5">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h3 class="font-heading text-3xl text-lounge-accent">The Brew Bar</h3>
+<p class="text-[10px] tracking-widest uppercase text-gray-400 mt-1">Artisanal Specialty Coffee</p>
+</div>
+<span class="material-symbols-outlined text-lounge-accent/30 text-4xl">coffee</span>
+</div>
+<div class="space-y-8">
+<div class="flex gap-6 items-center border-b border-gray-50 pb-6">
+<img alt="Coffee" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvrZXgPvrxLESY9LjDtxJM_-IUijAQcrQc-dFpUPBCcEcBLnqEX7DS_hZJek5WN-3ZjxcDOl5NpujuI6QcP--VNnq-Gf99N8uiCEXf5Ey_vthX4AR9bRHqugOPqCbV5tERBllp6Xue8xjaIGcpZc2_73x39tixnNRb9lTaubSHjYCEADthxpxpuSyEvuJ42awJ1R4rCH800PIgUD5V6a3op4h7hq1MW07lsatikQ7bM1gvixig_WSWX7YNlUrN4AcMMDT7qfr5ulFP"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Espresso</h4>
+<span class="text-lounge-accent">$4.00</span>
+</div>
+<p class="text-gray-500 text-xs">Rich signature blend with notes of dark chocolate.</p>
+</div>
+</div>
+<div class="flex gap-6 items-center border-b border-gray-50 pb-6">
+<img alt="Latte" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoUiMtO4gXGHSwl7AAespLxCdiPkP7bQM9ynb1boXccT318FnjNElrCwhXqs7AJ8be0tf5QIemVzmvNasYiSKv8YPnNm12Bx6XmHoL1kowzkOZ-BkfGx_NJDkWCqikGm--ltOawYdHuEe-a_gHSk78w2tA2ptK-pT4fqujiBZabqseAT8GO36SgDYukADeVgBhtwRnKFFOxBiSZgwJBw8EX7iCu3eFh3fYpw3sZ9J7HBTT9txhHEkQ7wtFr1AWkwawPMe7h8r06iuj"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Velvet Latte</h4>
+<span class="text-lounge-accent">$5.50</span>
+</div>
+<p class="text-gray-500 text-xs">Silk-textured milk with a thin layer of microfoam.</p>
+</div>
+</div>
+<div class="flex gap-6 items-center border-b border-gray-50 pb-6">
+<img alt="Coffee" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkTuPLVfhvKlyacm3Gr_F_0Zke7NeRehE69U7Ac8IBYZkZRcvbhrGM1BCMCxtKBMssnqOnwRyrNBmhD-373bYViVx8BPcg3Mra-c3geebj3ytELRR84ym73OFDuOTNk3UJ-86VFHppbHyqus3thwiOIPY8bZu2jcJwhA_m5S1c5z3GZwsNub8lv-9g7vuDK_NHlmiLfFei4YtKKMz1mAQG03LVAlEF6fPaqaf5bLoqqSDLXyfhRbr_-wFCyt1lJhjQiDT4k23USmzj"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Classic Cappuccino</h4>
+<span class="text-lounge-accent">$5.25</span>
+</div>
+<p class="text-gray-500 text-xs">Equal parts espresso and airy foam with cocoa dust.</p>
+</div>
+</div>
+<div class="flex gap-6 items-center border-b border-gray-50 pb-6">
+<img alt="Coffee" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMDKNznn-8x2dINE48mIAVml0hMKG_oTWecbbHN_s1VwUdOZzFL8i6m7MuziWit442u2IgAJphY8f2vz5DwtyGK_lh_AeINuIYkOB5iPVQon_Me9pTMVk2REzrnY1y0k0OwSE4U_Px6lZz2HzPba9-zEsPbA0xFaXhGRHxPB5tJUsZxblBl9mRRorgROeT5S3mX0yuejup2XhPPoMHjRNxGOmXfOsZunhIIHF4wXtYEEXCSAhPI4Y2KlxUS4dzBVtO_0xvm73KKsUy"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Flat White</h4>
+<span class="text-lounge-accent">$5.00</span>
+</div>
+<p class="text-gray-500 text-xs">Velvety micro-foam over intense ristretto shots.</p>
+</div>
+</div>
+<div class="flex gap-6 items-center">
+<img alt="Coffee" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOzaS4u_WWWCB9bujtcXu1ERBHcyb-JN-znbEiIPieezo1AUo4uwMPehH_dC9lJdPLhK3ajGMmsYiyKp5Tcz_yILpxCqWVz9tJotcGMdLjG69bweXO_QHMZ8tfu2kUOBjjNMxk1gqoiw-Awh2NUF1qoYhO0DNpOe80iMq9pi0UCumnomjx_bQ0cfp4157RuPCaiDcbV9co4AqcroaoVhdx6SRFjQIKgdwPpV9NhPSWINxe4g2S8dVOYy_wFHXKBXqNDcLZRUZ_ZbJb"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Cold Brew</h4>
+<span class="text-lounge-accent">$6.00</span>
+</div>
+<p class="text-gray-500 text-xs">24-hour slow steeped premium Ethiopian beans.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-12 rounded-3xl shadow-xl shadow-lounge-accent/5 border border-lounge-accent/5">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h3 class="font-heading text-3xl text-lounge-accent">The Patisserie</h3>
+<p class="text-[10px] tracking-widest uppercase text-gray-400 mt-1">Handcrafted Signature Cakes</p>
+</div>
+<span class="material-symbols-outlined text-lounge-accent/30 text-4xl">cake</span>
+</div>
+<div class="space-y-8">
+<div class="flex gap-6 items-center border-b border-gray-50 pb-6">
+<img alt="Cake" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFIWrB61MQF11UlRvLkBLov3Fuq3DrBn_tpSwZ8oW61Cu80ycLL4oUae6MwrNSpaDJsmCU2AisBh8NLHfwyFWzieFZhPLHPYI8IBwdiKzTTUU2vzjBJpH_Xhvs9uhUwqqe3MenDkxA5xOhtDeY-0Q65yvDk6Tn-Yenu8GKCuc6o0SKZsL1M5RUep6Dm5_HNnC-nNmIX0J2TI1Imj6PhJ_74fI4pU7gIiNVi3b3TjEWSwVehVeWmn--HxiguNFdvITO2UDTgVjocldN"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Noir Fudge Cake</h4>
+<span class="text-lounge-accent">$8.00</span>
+</div>
+<p class="text-gray-500 text-xs">70% dark chocolate sponge with salted caramel.</p>
+</div>
+</div>
+<div class="flex gap-6 items-center border-b border-gray-50 pb-6">
+<img alt="Tart" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFIWrB61MQF11UlRvLkBLov3Fuq3DrBn_tpSwZ8oW61Cu80ycLL4oUae6MwrNSpaDJsmCU2AisBh8NLHfwyFWzieFZhPLHPYI8IBwdiKzTTUU2vzjBJpH_Xhvs9uhUwqqe3MenDkxA5xOhtDeY-0Q65yvDk6Tn-Yenu8GKCuc6o0SKZsL1M5RUep6Dm5_HNnC-nNmIX0J2TI1Imj6PhJ_74fI4pU7gIiNVi3b3TjEWSwVehVeWmn--HxiguNFdvITO2UDTgVjocldN"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">White Velvet Cheesecake</h4>
+<span class="text-lounge-accent">$8.50</span>
+</div>
+<p class="text-gray-500 text-xs">Whipped cream cheese on a graham cracker crust.</p>
+</div>
+</div>
+<div class="flex gap-6 items-center border-b border-gray-50 pb-6">
+<img alt="Cake" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMDKNznn-8x2dINE48mIAVml0hMKG_oTWecbbHN_s1VwUdOZzFL8i6m7MuziWit442u2IgAJphY8f2vz5DwtyGK_lh_AeINuIYkOB5iPVQon_Me9pTMVk2REzrnY1y0k0OwSE4U_Px6lZz2HzPba9-zEsPbA0xFaXhGRHxPB5tJUsZxblBl9mRRorgROeT5S3mX0yuejup2XhPPoMHjRNxGOmXfOsZunhIIHF4wXtYEEXCSAhPI4Y2KlxUS4dzBVtO_0xvm73KKsUy"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Seasonal Orchard Tart</h4>
+<span class="text-lounge-accent">$7.50</span>
+</div>
+<p class="text-gray-500 text-xs">Buttery shortcrust pastry filled with glazed fruits.</p>
+</div>
+</div>
+<div class="flex gap-6 items-center border-b border-gray-50 pb-6">
+<img alt="Pastry" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk5aa_nm1qzU1ss0S5gRHMgtGdJtWgmqXj5mQCmWAU9aozljqYY0KiKODMCgYIXh2X9e-uz9m0AGTHrSjQyE3HPt82sb-aa7XdHve4cPbWu9yKUXq6ws50TrreU4mSAul4kS3-DZrs6ostTJbwaLTyYS8Idn9kstAD8sYSCzjtitZ78oIDvpsQPb2ksqb3IHh6KO-08sBSNlQz-nd3Ljhij3YwD2vvNcvSp8XzEjqKM8b1CoF-WA0oi57cH_OSdU31XY7G8LVoomsu"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Red Velvet Slice</h4>
+<span class="text-lounge-accent">$9.00</span>
+</div>
+<p class="text-gray-500 text-xs">Classic cocoa-infused cake with cream cheese frosting.</p>
+</div>
+</div>
+<div class="flex gap-6 items-center">
+<img alt="Cake" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMq6nXIW5MsRVy4b_J1FnHZL9xB-CLvQlz0ZK-ojHQsWDaiYpqN9f4KdWKNqSUa-LS80Aq4i1g0xjZIO5hpfGzKHxfxVg2FyiuMtiBsNqLsCx5ytnM8ukCF-ZrYehE375mNx3LQVz8jEI9JZiEAJcSHeN5uekNQ4AJzfeZ8YABBlRreZDUPZZKQnqBMgP0IRNlXG7iudkutFEGlA3fEmvTOKBch8E2Fr-dcQMuFXSA2XZoMYKyzGlTKxrajvW7J1QWBUJwZYUbDzKL"/>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="font-bold text-gray-900 uppercase text-sm tracking-widest">Pistachio Macaron Set</h4>
+<span class="text-lounge-accent">$12.00</span>
+</div>
+<p class="text-gray-500 text-xs">A collection of 6 signature nutty macaron shells.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div id="loungeContactPlaceholder"></div>
+</div>
+<div class="hidden" id="contactTemplate">
+<section class="bg-gray-50 dark:bg-[#0c0c0c] py-24 px-6 border-t border-white/5" id="contact">
+<div class="max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8 text-left">
+<h2 class="font-heading text-4xl dark:text-white">Visit Our <span class="text-primary italic font-display">Flagship</span></h2>
+<div class="space-y-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div>
+<h4 class="font-bold dark:text-white uppercase tracking-widest text-xs">Morla HQ</h4>
+<p class="text-gray-500 text-sm">123 Studio Lane, Suite 100<br/>Jersey City, NJ 07302</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div>
+<h4 class="font-bold dark:text-white uppercase tracking-widest text-xs">Opening Hours</h4>
+<p class="text-gray-500 text-sm">Daily: 8:00 AM — 10:00 PM</p>
+</div>
+</div>
+</div>
+<div class="flex gap-6 pt-4">
+<a class="w-12 h-12 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 transition-all shadow-sm bounce-hover" href="#">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+</a>
+<a class="w-12 h-12 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 transition-all shadow-sm bounce-hover" href="#">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+</div>
+</div>
+<div class="relative group">
+<div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-[400px]">
+<img alt="Map" class="w-full h-full object-cover grayscale brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaz09p7eHn4ebeDLZDGQvLLkq-vsrNCAC9sHYA1w63_NboVvAvfuriOy45-XuEBg1bFYhvGYFj6X7_NcjhjHBZiAsh0sLWjA_tGLYi_OtxnFx3nBpiEl9m43GvXYa_S_KdXZG2Yi_h3vCiTVdPyuapEW9vtCBfC5lrLCIBlyis1mk92sT58ZL523RBwhiX36DtgJbzSOakJ33Kx9qtV_RXXAKKhv62_WVqNGpIqz-dtHu4uqt1PCHxEn1ue1-wn4Z81SRTFsHzABGr"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-black/80 text-white px-6 py-3 rounded border border-primary/40 backdrop-blur-sm">
+<p class="text-[10px] tracking-[0.3em] uppercase font-bold text-primary mb-1">Location</p>
+<p class="font-heading text-lg">Morla Studio Downtown</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="bg-white dark:bg-[#050505] py-12 px-6 mt-24 border-t border-gray-100 dark:border-white/5">
+<div class="max-w-7xl mx-auto text-center">
+<h5 class="font-heading text-xl dark:text-white tracking-widest mb-2">MORLA</h5>
+<p class="text-[10px] text-gray-400 uppercase tracking-[0.3em]">Excellence in every detail since 1992</p>
+</div>
+</footer>
+</section>
+</div>
+<div class="fixed bottom-8 right-8 z-[60] opacity-0 translate-y-10 transition-all duration-500 pointer-events-none" id="bookingBtn">
+<button class="bg-primary text-black w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group" onclick="openBooking('General')">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">event_available</span>
+</button>
+</div>
+<div class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-6" id="bookingModal">
+<div class="bg-[#0f0f0f] border border-white/10 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl booking-modal transform scale-95 opacity-0">
+<div class="flex justify-between items-center p-6 border-b border-white/5">
+<h3 class="font-heading text-xl text-primary" id="bookingTitle">Book an Appointment</h3>
+<button class="text-white/50 hover:text-white" onclick="closeBooking()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-8 space-y-6">
+<div>
+<label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Select Service</label>
+<select class="w-full bg-white/5 border-white/10 rounded-lg text-white focus:ring-primary focus:border-primary px-4 py-3" id="serviceSelect">
+</select>
+</div>
+<div>
+<label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Select Professional</label>
+<div class="grid grid-cols-3 gap-4">
+<button class="border border-white/10 p-4 rounded-xl hover:border-primary hover:bg-primary/5 transition-all group text-left prof-select active-prof" onclick="selectProf(this)">
+<div class="w-10 h-10 rounded-full bg-gray-800 mb-2 overflow-hidden">
+<img alt="Prof" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZymZ22B4C6PAL9tfM8ZfqjGY4MBKwcq4LXjOcFaiByagXjx6psTVwc3yPBdqqAqPiZV1KISXQ0e8g-9vBN9cY0cv_Re0wdvtA7yy5bbGaZ1JfaNPAjgIKFt2nOkTRq6UFAt1tmmNOv9AQRPZwfkhvzmq_IGDQXoFG4UYwIHSZy08RLR6sxxwSHyX1VNPknKIkvgw24XPAUOjAYoYSmY_Q5T6FvXPAqIRhLRUawuCHm3d05-AtczQ9rap8f-NrFCfSmyY3hdF92hgM"/>
+</div>
+<p class="text-white text-xs font-bold uppercase tracking-tighter">Alex R.</p>
+<p class="text-gray-500 text-[9px] uppercase">Senior</p>
+</button>
+<button class="border border-white/10 p-4 rounded-xl hover:border-primary hover:bg-primary/5 transition-all group text-left prof-select" onclick="selectProf(this)">
+<div class="w-10 h-10 rounded-full bg-gray-800 mb-2 overflow-hidden">
+<img alt="Prof" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTcG4Ur54lflXZW-gl39MWDY9-HT_dRyNOQBUwlI-LURich8vInflMtahCiEOc5ei8VmqakpXavp3mjdh0MiCCe_KW6CBU8WT-os-zR1B0ovujSR2Jq2Bd536ORyZ2YKVwg8HfZb2NBQ2Uvc_qS61FE1tkMzJyXt-_iuYPOUlKu7Ga5PPm17H1uEESuumbjsFLdZno8KmopjF0IBPRxMto52I9mWSgAyaU-dzm46WbSDzUI9SRD2o4Ff8HCOGx11mZlLIMwjHGJdIZ"/>
+</div>
+<p class="text-white text-xs font-bold uppercase tracking-tighter">Jordan K.</p>
+<p class="text-gray-500 text-[9px] uppercase">Master</p>
+</button>
+<button class="border border-white/10 p-4 rounded-xl hover:border-primary hover:bg-primary/5 transition-all group text-left prof-select" onclick="selectProf(this)">
+<div class="w-10 h-10 rounded-full bg-gray-800 mb-2 overflow-hidden">
+<img alt="Prof" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIjxbCxRX5_Tkd96wVSixYJMBWSTvgP99WiltrU9MNphOH33b0izCjGI0-bLRhYm5D4hkIaV8X2BY-XkPyqzHzWBLuHRSJtY6BlVfo2LlOvaRb634RlKVK9CjeCVlb42ZY07Ph3num__0xD0qFW_HOP-wCSi85rIXaViasZE_C3loPCnxFH6AfBhLYdTf5vcUiGhcDQU3Yo2a01m3Nwp7cVuCmkpz1EIyJPZjWbUMGZV3L0JECxHHpMEAco0vNlOuc0M8D8T69wOMw"/>
+</div>
+<p class="text-white text-xs font-bold uppercase tracking-tighter">Sasha B.</p>
+<p class="text-gray-500 text-[9px] uppercase">Lead</p>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Date</label>
+<input class="w-full bg-white/5 border-white/10 rounded-lg text-white px-4 py-3" type="date"/>
+</div>
+<div>
+<label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Time</label>
+<select class="w-full bg-white/5 border-white/10 rounded-lg text-white px-4 py-3">
+<option>09:00 AM</option>
+<option>10:30 AM</option>
+<option>01:00 PM</option>
+<option>03:30 PM</option>
+<option>05:00 PM</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary text-black font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-all mt-4" onclick="confirmBooking()">Request Booking</button>
+</div>
+</div>
+</div>
+<script>
+    const services = {
+        Barber: [
+            "Classic Cut ($45)",
+            "Beard Sculpt ($35)",
+            "Royal Shave ($65)",
+            "The Works ($95)",
+            "Skin Fade ($50)"
+        ],
+        Massage: [
+            "Deep Tissue ($120)",
+            "Swedish Calm ($100)",
+            "Head & Shoulder ($55)",
+            "Sports Recovery ($140)",
+            "Hot Stone Therapy ($150)"
+        ],
+        General: [
+            "Select a section first"
+        ]
+    };
+    function revealSection(sectionId) {
+        document.getElementById('gateway').classList.add('gateway-hidden');
+        const section = document.getElementById(sectionId);
+        section.classList.add('active');
+        document.getElementById('topNavLinks').classList.remove('opacity-0', 'pointer-events-none');
+        document.getElementById('bookingBtn').classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+        document.body.classList.remove('overflow-hidden');
+        const placeholder = section.querySelector('[id*="ContactPlaceholder"]');
+        if (placeholder && placeholder.innerHTML === "") {
+            placeholder.innerHTML = document.getElementById('contactTemplate').innerHTML;
+        }
+    }
+    function closeAll() {
+        const sections = document.querySelectorAll('.reveal-section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById('gateway').classList.remove('gateway-hidden');
+        document.getElementById('topNavLinks').classList.add('opacity-0', 'pointer-events-none');
+        document.getElementById('bookingBtn').classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+        document.body.classList.add('overflow-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function scrollToId(id) {
+        const activeSection = document.querySelector('.reveal-section.active');
+        if (activeSection) {
+            const target = activeSection.querySelector('#' + id) || document.getElementById(id);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    }
+    function openBooking(type) {
+        const modal = document.getElementById('bookingModal');
+        const modalContent = modal.querySelector('.booking-modal');
+        const select = document.getElementById('serviceSelect');
+        const title = document.getElementById('bookingTitle');
+        // Default to Barber if General clicked inside a studio section
+        const finalType = (type === 'General' && document.getElementById('studioSection').classList.contains('active')) ? 'Barber' : 
+                          (type === 'General' && document.getElementById('loungeSection').classList.contains('active')) ? 'Lounge' : type;
+        if (finalType === 'Lounge') {
+            alert("Lounge bookings (Table Reservations) coming soon. Please visit us directly.");
+            return;
+        }
+        title.innerText = `Book ${finalType} Session`;
+        select.innerHTML = services[finalType].map(s => `<option>${s}</option>`).join('');
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+            modalContent.classList.remove('scale-95', 'opacity-0');
+        }, 10);
+    }
+    function closeBooking() {
+        const modal = document.getElementById('bookingModal');
+        const modalContent = modal.querySelector('.booking-modal');
+        modalContent.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+        }, 300);
+    }
+    function selectProf(btn) {
+        document.querySelectorAll('.prof-select').forEach(b => {
+            b.classList.remove('border-primary', 'bg-primary/5');
+            b.classList.add('border-white/10');
+        });
+        btn.classList.add('border-primary', 'bg-primary/5');
+        btn.classList.remove('border-white/10');
+    }
+    function confirmBooking() {
+        alert("Booking request sent! Our concierge will contact you shortly.");
+        closeBooking();
+    }
+</script>
+
+</body></html>
